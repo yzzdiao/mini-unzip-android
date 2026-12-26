@@ -1,0 +1,24 @@
+# 构建产物与本地依赖
+.tools/
+.build/
+*.apk
+*.unsigned.apk
+*.signed.apk
+debug.keystore
+*.jks
+*.keystore
+
+# 编译中间产物
+classes/
+classes.list
+dexout/
+apkroot/
+output.apk
+resources.arsc
+AndroidManifest.xml.flat
+
+# Python / 系统
+__pycache__/
+*.pyc
+.DS_Store
+crash.txt

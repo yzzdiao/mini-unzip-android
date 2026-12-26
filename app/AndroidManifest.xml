@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dsh.unzip"
+    android:versionCode="6"
+    android:versionName="1.5">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="22"/>
+    <application
+        android:label="迷你解压器"
+        android:icon="@drawable/ic_launcher"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <meta-data android:name="android.max_aspect" android:value="2.4"/>
+        <activity android:name="com.dsh.unzip.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content" android:mimeType="application/zip"/>
+                <data android:scheme="content" android:mimeType="application/x-zip-compressed"/>
+                <data android:scheme="content" android:mimeType="application/vnd.rar"/>
+                <data android:scheme="content" android:mimeType="application/x-rar-compressed"/>
+                <data android:scheme="content" android:mimeType="application/x-7z-compressed"/>
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.zip"/>
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.rar"/>
+                <data android:scheme="file" android:host="*" android:pathPattern=".*\\.7z"/>
+                <data android:scheme="file" android:host="*" android:mimeType="application/zip"/>
+                <data android:scheme="file" android:host="*" android:mimeType="application/x-rar-compressed"/>
+                <data android:scheme="file" android:host="*" android:mimeType="application/x-7z-compressed"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
